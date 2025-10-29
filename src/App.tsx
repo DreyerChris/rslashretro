@@ -20,10 +20,10 @@ function App() {
     return newId;
   });
 
-  const posts = useQuery(api.posts.list as any) ?? [];
-  const createPost = useMutation(api.posts.create as any);
-  const voteOnPost = useMutation(api.posts.vote as any);
-  const addComment = useMutation(api.comments.create as any);
+  const posts = useQuery(api.posts.list) ?? [];
+  const createPost = useMutation(api.posts.create);
+  const voteOnPost = useMutation(api.posts.vote);
+  const addComment = useMutation(api.comments.create);
 
   // Load username from localStorage
   useEffect(() => {

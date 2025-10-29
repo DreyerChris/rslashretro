@@ -2,15 +2,20 @@
 
 export type Id<TableName extends string> = string & { __tableName: TableName };
 
-// API type structure
+// Helper to create function references
+function createFunctionReference(path: string) {
+  return path as any;
+}
+
+// API function references
 export const api = {
   posts: {
-    list: "posts:list",
-    create: "posts:create",
-    vote: "posts:vote",
-    getUserVote: "posts:getUserVote",
+    list: createFunctionReference("posts:list"),
+    create: createFunctionReference("posts:create"),
+    vote: createFunctionReference("posts:vote"),
+    getUserVote: createFunctionReference("posts:getUserVote"),
   },
   comments: {
-    create: "comments:create",
+    create: createFunctionReference("comments:create"),
   },
-} as const;
+};

@@ -3,7 +3,12 @@ import { v } from "convex/values";
 
 export const list = query({
   handler: async (ctx) => {
-    const posts = await ctx.db.query("posts").order("desc").collect();
+    // Get posts ordered by timestamp (newest first)
+    const posts = await ctx.db
+      .query("posts")
+      .withIndex("by_timestamp")
+      .order("desc")
+      .collect();
 
     // Get all comments for each post
     const postsWithDetails = await Promise.all(
