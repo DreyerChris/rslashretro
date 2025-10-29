@@ -186,13 +186,13 @@ export default function MemeGenerator({
         },
       ],
       "change-my-mind": [
-        // Sign text
+        // Sign text - positioned directly on the white sign
         {
-          x: width * 0.5,
-          y: height * 0.91,
-          fontSize: Math.floor(width / 16),
+          x: width * 0.65,
+          y: height * 0.65,
+          fontSize: Math.floor(width / 20),
           align: "center",
-          maxWidth: width * 0.42,
+          maxWidth: width * 0.4,
           strokeWidth: 0,
           blackText: true,
         },
@@ -200,27 +200,27 @@ export default function MemeGenerator({
       "exit-12": [
         // Straight road (right side of green sign)
         {
-          x: width * 0.82,
-          y: height * 0.28,
-          fontSize: Math.floor(width / 9),
+          x: width * 0.78,
+          y: height * 0.6,
+          fontSize: Math.floor(width / 12),
           align: "center",
-          maxWidth: width * 0.32,
+          maxWidth: width * 0.35,
         },
         // Car (bottom left)
         {
-          x: width * 0.15,
-          y: height * 0.85,
-          fontSize: Math.floor(width / 9),
+          x: width * 0.18,
+          y: height * 0.88,
+          fontSize: Math.floor(width / 12),
           align: "center",
-          maxWidth: width * 0.25,
+          maxWidth: width * 0.28,
         },
-        // Exit (top on the green sign)
+        // Exit (top center on the green sign)
         {
-          x: width * 0.38,
-          y: height * 0.1,
-          fontSize: Math.floor(width / 9),
+          x: width * 0.6,
+          y: height * 0.3,
+          fontSize: Math.floor(width / 12),
           align: "center",
-          maxWidth: width * 0.25,
+          maxWidth: width * 0.22,
         },
       ],
       "expanding-brain": [
