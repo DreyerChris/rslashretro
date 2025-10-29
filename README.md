@@ -77,6 +77,7 @@ npm run prepare
 ```
 
 This will:
+
 - Install husky git hooks
 - Enable pre-commit secret scanning
 - Block commits containing API keys, tokens, or passwords
@@ -114,7 +115,24 @@ Each template has custom text positioning to match the original meme format:
 - **Lucide React** - Icons
 - **Convex** - Real-time backend and database
 
-## Building for Production
+## Deployment
+
+### Deploy to Vercel
+
+This app is optimized for Vercel deployment with Convex.
+
+**Quick Deploy:**
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/rslashretro)
+
+**Step-by-step guide:** See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed instructions.
+
+**Required Environment Variables:**
+
+- `VITE_CONVEX_URL` - Your Convex production deployment URL
+- `CONVEX_DEPLOY_KEY` - Your Convex deployment key (for builds)
+
+### Building for Production Locally
 
 ```bash
 npm run build

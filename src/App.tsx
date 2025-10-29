@@ -2,10 +2,10 @@ import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../convex/_generated/api";
 import { Id } from "../convex/_generated/dataModel";
-import Header from "./components/Header";
-import Feed from "./components/Feed";
-import MemeGenerator from "./components/MemeGenerator";
-import UsernameModal from "./components/UsernameModal";
+import Header from "./components/Header.tsx";
+import Feed from "./components/Feed.tsx";
+import MemeGenerator from "./components/MemeGenerator.tsx";
+import UsernameModal from "./components/UsernameModal.tsx";
 
 function App() {
   const [username, setUsername] = useState<string | null>(null);
@@ -80,7 +80,6 @@ function App() {
             posts={posts}
             onVote={handleVote}
             onAddComment={handleAddComment}
-            currentUserId={userId}
           />
         )}
       </div>

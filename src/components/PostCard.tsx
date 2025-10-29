@@ -1,20 +1,18 @@
 import { useState } from "react";
 import { ArrowUp, ArrowDown, MessageSquare, User } from "lucide-react";
 import { Post } from "../types";
-import CommentSection from "./CommentSection";
+import CommentSection from "./CommentSection.tsx";
 
 interface PostCardProps {
   post: Post;
   onVote: (postId: string, delta: number) => void;
   onAddComment: (postId: string, content: string) => void;
-  currentUserId: string;
 }
 
 export default function PostCard({
   post,
   onVote,
   onAddComment,
-  currentUserId,
 }: PostCardProps) {
   const [showComments, setShowComments] = useState(false);
   const [userVote, setUserVote] = useState<"up" | "down" | null>(null);
@@ -124,7 +122,7 @@ export default function PostCard({
           {showComments && (
             <CommentSection
               comments={post.comments}
-              onAddComment={(content) => onAddComment(post.id, content)}
+              onAddComment={(content: string) => onAddComment(post.id, content)}
             />
           )}
         </div>

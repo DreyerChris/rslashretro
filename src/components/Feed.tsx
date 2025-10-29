@@ -1,19 +1,13 @@
 import { Post } from "../types";
-import PostCard from "./PostCard";
+import PostCard from "./PostCard.tsx";
 
 interface FeedProps {
   posts: Post[];
   onVote: (postId: string, delta: number) => void;
   onAddComment: (postId: string, content: string) => void;
-  currentUserId: string;
 }
 
-export default function Feed({
-  posts,
-  onVote,
-  onAddComment,
-  currentUserId,
-}: FeedProps) {
+export default function Feed({ posts, onVote, onAddComment }: FeedProps) {
   if (posts.length === 0) {
     return (
       <div className="bg-[#1a1a1b] rounded-2xl shadow-xl p-12 text-center border border-[#343536]">
@@ -38,7 +32,6 @@ export default function Feed({
           post={post}
           onVote={onVote}
           onAddComment={onAddComment}
-          currentUserId={currentUserId}
         />
       ))}
     </div>
