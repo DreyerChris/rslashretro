@@ -49,9 +49,9 @@ git push origin main
 
 In Vercel project settings, add:
 
-| Name                | Value                                                                  |
-| ------------------- | ---------------------------------------------------------------------- |
-| `VITE_CONVEX_URL`   | Your production Convex URL (e.g., `https://your-project.convex.cloud`) |
+| Name              | Value                                                                  |
+| ----------------- | ---------------------------------------------------------------------- |
+| `VITE_CONVEX_URL` | Your production Convex URL (e.g., `https://your-project.convex.cloud`) |
 
 **Note:** Only one environment variable is needed! 🎉
 

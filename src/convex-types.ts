@@ -14,4 +14,3 @@ export const api = {
     create: "comments:create",
   },
 } as const;
-
