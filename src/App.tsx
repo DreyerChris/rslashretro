@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "convex/react";
-import { api } from "../convex/_generated/api";
-import { Id } from "../convex/_generated/dataModel";
+import { api, Id } from "./convex-types";
 import Header from "./components/Header.tsx";
 import Feed from "./components/Feed.tsx";
 import MemeGenerator from "./components/MemeGenerator.tsx";
@@ -21,10 +20,10 @@ function App() {
     return newId;
   });
 
-  const posts = useQuery(api.posts.list) ?? [];
-  const createPost = useMutation(api.posts.create);
-  const voteOnPost = useMutation(api.posts.vote);
-  const addComment = useMutation(api.comments.create);
+  const posts = useQuery(api.posts.list as any) ?? [];
+  const createPost = useMutation(api.posts.create as any);
+  const voteOnPost = useMutation(api.posts.vote as any);
+  const addComment = useMutation(api.comments.create as any);
 
   // Load username from localStorage
   useEffect(() => {

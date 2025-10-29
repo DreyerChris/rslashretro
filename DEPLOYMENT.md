@@ -20,12 +20,12 @@ This will:
 
 - Create a new production deployment
 - Generate a production deployment URL
-- Give you a deployment key
 
-2. **Save your deployment information:**
+2. **Save your deployment URL:**
 
 - Production URL: `https://your-project.convex.cloud`
-- Deployment Key: Will be shown in the terminal (starts with `prod:...`)
+
+**Note:** You only need the URL! We use manual types so no deployment key is required.
 
 ## Step 2: Deploy to Vercel
 
@@ -52,7 +52,8 @@ In Vercel project settings, add:
 | Name                | Value                                                                  |
 | ------------------- | ---------------------------------------------------------------------- |
 | `VITE_CONVEX_URL`   | Your production Convex URL (e.g., `https://your-project.convex.cloud`) |
-| `CONVEX_DEPLOY_KEY` | Your Convex deployment key (from step 1)                               |
+
+**Note:** Only one environment variable is needed! 🎉
 
 4. **Deploy:**
    - Click "Deploy"
@@ -73,14 +74,11 @@ npm i -g vercel
 vercel login
 ```
 
-3. **Set environment variables:**
+3. **Set environment variable:**
 
 ```bash
 vercel env add VITE_CONVEX_URL
 # Paste your production Convex URL
-
-vercel env add CONVEX_DEPLOY_KEY
-# Paste your Convex deployment key
 ```
 
 4. **Deploy:**
@@ -98,9 +96,9 @@ vercel --prod
 
 ## Troubleshooting
 
-### Build fails with "Cannot find module '../convex/\_generated/api'"
+### Build fails with module errors
 
-**Solution:** Make sure `CONVEX_DEPLOY_KEY` is set in Vercel environment variables. This is needed to generate Convex types during build.
+**Solution:** This app uses manual type definitions (no generated files needed). Make sure you're on the latest version of the code.
 
 ### "VITE_CONVEX_URL is undefined"
 
@@ -121,15 +119,12 @@ vercel --prod
 
 ### Required Variables
 
-- **`VITE_CONVEX_URL`** (Production)
+- **`VITE_CONVEX_URL`** (Required)
   - Your Convex production deployment URL
   - Format: `https://your-project.convex.cloud`
   - Get it from: `npx convex deploy`
 
-- **`CONVEX_DEPLOY_KEY`** (Build-time)
-  - Allows Vercel to generate Convex types during build
-  - Format: `prod:...` (secret, never commit!)
-  - Get it from: Convex dashboard or `npx convex deploy`
+That's it! Only one environment variable needed. 🎉
 
 ### Development vs Production
 
@@ -143,9 +138,10 @@ vercel --prod
 Once set up, every push to `main` will automatically:
 
 1. Trigger a Vercel build
-2. Generate Convex types
-3. Build the Vite app
-4. Deploy to your Vercel URL
+2. Build the Vite app (TypeScript compilation)
+3. Deploy to your Vercel URL
+
+No generated files needed - everything just works! ✨
 
 ## Custom Domain (Optional)
 
@@ -157,10 +153,9 @@ Once set up, every push to `main` will automatically:
 
 ## Security Notes
 
-- ✅ `CONVEX_DEPLOY_KEY` is build-time only (not exposed to client)
 - ✅ `VITE_CONVEX_URL` is safe to expose (it's public)
-- ✅ Convex handles authentication and security
-- ❌ Never commit deployment keys to git
+- ✅ Convex handles authentication and security at the database level
+- ✅ No secrets or keys needed in the frontend
 
 ## Need Help?
 

@@ -127,10 +127,11 @@ This app is optimized for Vercel deployment with Convex.
 
 **Step-by-step guide:** See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed instructions.
 
-**Required Environment Variables:**
+**Required Environment Variable:**
 
 - `VITE_CONVEX_URL` - Your Convex production deployment URL
-- `CONVEX_DEPLOY_KEY` - Your Convex deployment key (for builds)
+
+That's it! Just one environment variable needed. 🎉
 
 ### Building for Production Locally
 
